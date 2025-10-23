@@ -3,7 +3,7 @@ import { PlaceHolderImages } from './placeholder-images';
 
 const getAvatarUrl = (id: string) => {
   const image = PlaceHolderImages.find(img => img.id === id);
-  return image ? image.imageUrl : 'https://picsum.photos/seed/default/100/100';
+  return image ? image.imageUrl : `https://picsum.photos/seed/${id}/100/100`;
 };
 
 export const contacts: Contact[] = [

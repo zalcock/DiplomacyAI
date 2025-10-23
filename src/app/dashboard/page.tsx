@@ -1,7 +1,4 @@
-import Link from 'next/link';
-import Image from 'next/image';
 import { PlusCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -11,6 +8,9 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { contacts } from '@/lib/data';
+import Link from 'next/link';
+import Image from 'next/image';
+import { AddContact } from '@/components/dashboard/add-contact';
 
 export default function Dashboard() {
   return (
@@ -18,12 +18,11 @@ export default function Dashboard() {
       <div className="flex items-center">
         <h1 className="font-headline text-2xl font-bold">Contacts</h1>
         <div className="ml-auto flex items-center gap-2">
-          <Button size="sm" className="h-8 gap-1">
-            <PlusCircle className="h-3.5 w-3.5" />
+          <AddContact>
             <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
               New Contact
             </span>
-          </Button>
+          </AddContact>
         </div>
       </div>
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3 xl:grid-cols-4">
@@ -48,9 +47,9 @@ export default function Dashboard() {
               </p>
             </CardContent>
             <CardFooter>
-              <Button asChild className="w-full">
-                <Link href={`/dashboard/${contact.id}`}>View Details</Link>
-              </Button>
+              <Link href={`/dashboard/${contact.id}`} className="w-full">
+                View Details
+              </Link>
             </CardFooter>
           </Card>
         ))}
