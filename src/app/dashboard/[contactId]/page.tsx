@@ -23,7 +23,7 @@ export default async function ContactDetailPage({
   const diplomatProfile = getDiplomatProfileAsString();
   const contactProfile = getContactProfileAsString(contact);
 
-  const initialTalkingPoints = await generateRapportTalkingPoints({
+  const initialTalkingPointsData = await generateRapportTalkingPoints({
     diplomatProfile,
     contactProfile,
     tone: 'informal',
@@ -35,7 +35,7 @@ export default async function ContactDetailPage({
     <main className="flex-1 p-4 md:p-6">
       <ContactView
         contact={contact}
-        initialTalkingPoints={initialTalkingPoints}
+        initialTalkingPoints={initialTalkingPointsData.talkingPoints}
         professionalData={professionalDataString}
       />
     </main>

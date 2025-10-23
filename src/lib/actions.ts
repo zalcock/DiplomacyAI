@@ -8,6 +8,7 @@ import {
 import {
   generateRapportTalkingPoints as generateRapportTalkingPointsFlow,
   GenerateRapportTalkingPointsInput,
+  GenerateRapportTalkingPointsOutput,
 } from '@/ai/flows/generate-rapport-talking-points';
 
 const bioSchema = z.object({
@@ -46,12 +47,12 @@ export async function generateConciseBio(
 
 export async function generateRapportTalkingPoints(
   input: GenerateRapportTalkingPointsInput
-): Promise<string[]> {
+): Promise<GenerateRapportTalkingPointsOutput> {
   try {
     const result = await generateRapportTalkingPointsFlow(input);
-    return result.talkingPoints;
+    return result;
   } catch (error) {
     console.error('Error generating talking points:', error);
-    return ['Error: Could not generate talking points.'];
+    return { talkingPoints: ['Error: Could not generate talking points.'] };
   }
 }

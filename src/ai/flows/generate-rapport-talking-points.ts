@@ -35,6 +35,8 @@ const rapportPrompt = ai.definePrompt({
   output: {schema: GenerateRapportTalkingPointsOutputSchema},
   prompt: `You are an AI assistant helping diplomats to connect with new people. Based on the diplomat's profile and the contact's profile, generate a list of talking points that can help the diplomat to build rapport with the contact. The talking points should be tailored to the diplomat's preferred tone.
 
+You MUST return a JSON object with a "talkingPoints" property containing an array of strings.
+
 Diplomat Profile:
 {{{diplomatProfile}}}
 
@@ -42,8 +44,7 @@ Contact Profile:
 {{{contactProfile}}}
 
 Tone: {{{tone}}}
-
-Talking Points:`,
+`,
 });
 
 const generateRapportTalkingPointsFlow = ai.defineFlow(
