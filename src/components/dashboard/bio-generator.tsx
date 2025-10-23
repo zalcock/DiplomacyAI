@@ -1,6 +1,7 @@
 'use client';
 
-import { useActionState, useFormStatus } from 'react';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { BrainCircuit } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { generateConciseBio } from '@/lib/actions';
