@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react';
 import { BrainCircuit } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { generateConciseBio } from '@/lib/actions';
@@ -10,6 +10,7 @@ import { Alert, AlertDescription } from '../ui/alert';
 
 const initialState = {
   biography: '',
+  error: '',
 };
 
 function SubmitButton() {
@@ -23,7 +24,7 @@ function SubmitButton() {
 }
 
 export function BioGenerator({ professionalData }: { professionalData: string }) {
-  const [state, formAction] = useFormState(generateConciseBio, initialState);
+  const [state, formAction] = useActionState(generateConciseBio, initialState);
 
   return (
     <form action={formAction} className="space-y-6">
