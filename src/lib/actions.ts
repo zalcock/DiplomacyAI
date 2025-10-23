@@ -10,7 +10,7 @@ import {
   GenerateRapportTalkingPointsInput,
   GenerateRapportTalkingPointsOutput,
 } from '@/ai/flows/generate-rapport-talking-points';
-import { contacts } from './data';
+import { createNewContact } from './data';
 import { revalidatePath } from 'next/cache';
 
 const bioSchema = z.object({
@@ -58,7 +58,6 @@ export async function generateRapportTalkingPoints(
     // Returning a more structured error.
     return {
       talkingPoints: [],
-      error: 'Error: Could not generate talking points.',
     };
   }
 }
@@ -107,20 +106,14 @@ export async function addContact(
 
   try {
     const data = validatedFields.data;
-    const newContact = {
-      id: (contacts.length + 1).toString(),
-      avatarUrl: `https://picsum.photos/seed/${Math.random()}/100/100`,
+    createNewContact({
       ...data,
       education: data.education.split(',').map(s => s.trim()).filter(Boolean),
       pastRoles: data.pastRoles.split(',').map(s => s.trim()).filter(Boolean),
       memberships: data.memberships.split(',').map(s => s.trim()).filter(Boolean),
       languages: data.languages.split(',').map(s => s.trim()).filter(Boolean),
       interests: data.interests.split(',').map(s => s.trim()).filter(Boolean),
-    };
-
-    // This is where you would typically save to a database.
-    // For this demo, we'll just push to the in-memory array.
-    contacts.push(newContact);
+    });
     
     revalidatePath('/dashboard');
     return { message: 'Contact added successfully!' };

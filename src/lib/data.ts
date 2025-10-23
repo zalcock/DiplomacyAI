@@ -85,6 +85,17 @@ export const getContactById = (id: string): Contact | undefined => {
   return contacts.find(c => c.id === id);
 };
 
+export const createNewContact = (data: Omit<Contact, 'id' | 'avatarUrl'>) => {
+  const newContact: Contact = {
+    id: (contacts.length + 1).toString(),
+    avatarUrl: `https://picsum.photos/seed/${Math.random()}/100/100`,
+    ...data,
+  };
+  contacts.push(newContact);
+  return newContact;
+};
+
+
 export const getDiplomatProfileAsString = (): string => {
   return `
     Name: ${diplomat.name}
